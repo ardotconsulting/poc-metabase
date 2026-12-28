@@ -46,6 +46,7 @@ jobs:
         run: docker build -t poc .
 
       - name: Start and wait for it to answer
+        env:
         run: |
           docker run -d --name poc -p 8080:3000 -e ADMIN_PASSWORD="$(openssl rand -hex 24)" poc
           for i in $(seq 1 60); do
